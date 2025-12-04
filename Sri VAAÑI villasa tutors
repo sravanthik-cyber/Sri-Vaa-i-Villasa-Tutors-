@@ -1,0 +1,578 @@
+Yes, I can! Here’s a simple one-page website for VAANI VILLASA TUTORS that you can directly save as index.html and open in a browser.
+
+You can give this file to a developer or upload it to any static hosting (Netlify, GitHub Pages, etc.).
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Vaani Villasa Tutors</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #214a7a;
+      --accent: #f27a3b;
+      --bg: #fffaf1;
+      --text: #333333;
+      --light: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: var(--light);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.8rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--primary);
+      font-size: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #666;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      transition: background 0.2s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(33,74,122,0.08);
+    }
+
+    /* Hero */
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.2rem 2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.7fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2rem, 4vw, 2.7rem);
+      color: var(--primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-text h2 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      font-size: 0.98rem;
+      max-width: 32rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(33,74,122,0.07);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 0.7rem;
+      color: #4b4b4b;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #17365a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border-color: rgba(33,74,122,0.5);
+    }
+
+    .btn-outline:hover {
+      background: rgba(33,74,122,0.06);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    .hero-illustration {
+      background: #ffe9c7;
+      border-radius: 1.5rem;
+      padding: 1.4rem 1.2rem 1.2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+    }
+
+    .hero-illustration::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(255,255,255,0.4), transparent 60%);
+      opacity: 0.7;
+    }
+
+    .hero-illustration-inner {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .kids-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.4rem;
+      align-items: end;
+    }
+
+    .kid-card {
+      background: #fff;
+      border-radius: 1rem 1rem 0.4rem 0.4rem;
+      padding: 0.5rem 0.4rem;
+      text-align: center;
+      font-size: 0.7rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .kid-face {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffb46a, #ff8a8a);
+      margin: 0 auto 0.3rem;
+      position: relative;
+    }
+
+    .kid-face::before,
+    .kid-face::after {
+      content: "";
+      position: absolute;
+      top: 40%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3a302c;
+    }
+
+    .kid-face::before { left: 25%; }
+    .kid-face::after { right: 25%; }
+
+    .board {
+      background: #1c5b4a;
+      border-radius: 0.9rem;
+      padding: 0.6rem 0.8rem;
+      color: #e8f5f1;
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .board strong {
+      font-size: 0.8rem;
+    }
+
+    /* Sections */
+
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.2rem 1.2rem 0;
+    }
+
+    section h3 {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    section p {
+      font-size: 0.95rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0,1.5fr) minmax(0,1.3fr);
+      gap: 1.8rem;
+      align-items: flex-start;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.1rem 1rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.06);
+      margin-top: 0.5rem;
+    }
+
+    .card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(33,74,122,0.05);
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 0.4rem;
+      font-size: 0.92rem;
+    }
+
+    ul li {
+      padding-left: 1.1rem;
+      position: relative;
+      margin-bottom: 0.3rem;
+    }
+
+    ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: minmax(0,1.4fr) minmax(0,1fr);
+      gap: 1.6rem;
+      align-items: center;
+    }
+
+    .contact-item {
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-label {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .contact-cta {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding: 1rem 1.2rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #777;
+      background: #f4eee2;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-illustration {
+        order: -1;
+      }
+      .grid-2 {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .contact-box {
+        grid-template-columns: minmax(0,1fr);
+      }
+      .hero-actions {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand">
+      <span class="brand-title">VAANI VILLASA TUTORS</span>
+      <span class="brand-sub">Math • Science • English • Music • Art</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#classes">Classes</a>
+      <a href="#why">Why Us</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-text">
+      <div class="pill">Friendly tuition for school kids & lifelong learners</div>
+      <h1>Making learning simple, one step at a time.</h1>
+      <h2>Math, Science & English Tuition – Classes 1 to 10</h2>
+      <p>
+        Vaani Villasa Tutors offers focused coaching in core subjects along with
+        creative <strong>Music & Art classes for all ages</strong>. Small groups,
+        clear explanations, and lots of practice – so every child learns with confidence.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn-primary" href="tel:+919849644818">📞 Call: 98496 44818</a>
+        <a class="btn-outline" href="mailto:swathikaligotla@gmail.com">✉️ Email us</a>
+      </div>
+      <p class="hero-note">Online & nearby in-person batches available.</p>
+    </div>
+
+    <div class="hero-illustration" aria-hidden="true">
+      <div class="hero-illustration-inner">
+        <div class="kids-row">
+          <div class="kid-card">
+            <div class="kid-face"></div>
+            <div>Math</div>
+          </div>
+          <div class="kid-card">
+            <div class="kid-face"></div>
+            <div>Science</div>
+          </div>
+          <div class="kid-card">
+            <div class="kid-face"></div>
+            <div>English</div>
+          </div>
+          <div class="kid-card">
+            <div class="kid-face"></div>
+            <div>Music &amp; Art</div>
+          </div>
+        </div>
+        <div class="board">
+          <strong>Happy, confident learners</strong>
+          <span>• Concept clarity</span>
+          <span>• Regular practice</span>
+          <span>• Supportive guidance</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="grid-2">
+      <div>
+        <h3>About Vaani Villasa Tutors</h3>
+        <p>
+          Vaani Villasa Tutors is a warm, student-friendly learning space where
+          children get the individual attention they need. We focus on building
+          strong foundations, not just finishing the syllabus.
+        </p>
+        <p>
+          Sessions are interactive, with plenty of examples, practice questions and
+          revision. Parents receive regular updates on progress so we all work as one team.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Quick Highlights</h4>
+        <ul>
+          <li>One-to-one & small group batches</li>
+          <li>School-aligned curriculum (Classes 1 – 10)</li>
+          <li>Special focus on basics & exam writing skills</li>
+          <li>Music & Art sessions to boost creativity and confidence</li>
+        </ul>
+        <div class="badge-row">
+          <span class="badge">Homework help</span>
+          <span class="badge">Exam prep</span>
+          <span class="badge">Fun activities</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classes -->
+  <section id="classes">
+    <h3>Classes We Offer</h3>
+    <div class="grid-2">
+      <div>
+        <h4>School Tuition (Classes 1 – 10)</h4>
+        <ul>
+          <li>Math – strong basics, problem-solving & mental math</li>
+          <li>Science – clear concepts with simple everyday examples</li>
+          <li>English – grammar, reading, writing and spoken practice</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Music & Art – For All Ages</h4>
+        <ul>
+          <li>Beginner-friendly music sessions</li>
+          <li>Drawing & colouring for kids</li>
+          <li>Art activities to improve focus and creativity</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why">
+    <h3>Why Parents Choose Us</h3>
+    <div class="grid-2">
+      <div>
+        <ul>
+          <li>Calm, encouraging environment – children are free to ask doubts</li>
+          <li>Regular revision & tests to track understanding</li>
+          <li>Flexible timings to suit school schedules</li>
+          <li>Progress updates shared with parents</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Demo Class</h4>
+        <p>
+          Not sure yet? Book a short demo session and see how your child responds
+          to our teaching style.
+        </p>
+        <p><strong>Call / WhatsApp:</strong> 98496 44818</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h3>Contact & Admissions</h3>
+    <div class="contact-box">
+      <div>
+        <div class="contact-item">
+          <span class="contact-label">Phone:&nbsp;</span>
+          <a href="tel:+919849644818">+91 98496 44818</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Email:&nbsp;</span>
+          <a href="mailto:swathikaligotla@gmail.com">swathikaligotla@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Mode:&nbsp;</span>
+          Online & nearby in-person batches
+        </div>
+
+        <div class="contact-cta">
+          <a class="btn-primary" href="tel:+919849644818">📞 Call Now</a>
+          <a class="btn-outline" href="https://wa.me/919849644818">💬 WhatsApp</a>
+        </div>
+      </div>
+      <div>
+        <p><strong>How to join:</strong></p>
+        <ul>
+          <li>Call or WhatsApp your child’s class and subjects.</li>
+          <li>We suggest suitable batch timing or one-to-one session.</li>
+          <li>Attend a demo & then confirm admission.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Vaani Villasa Tutors · Making learning simple, one step at a time
+</footer>
+
+<script>
+  // Set current year in footer
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
